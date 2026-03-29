@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section}, 'Room Management')}">
+<body>
+    <section>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <div>
+                <h1 style="margin-bottom: 4px;">🛌 Room Management</h1>
+                <p style="color: var(--text-muted); font-size: 0.875rem;">Manage all hotel rooms, availability and pricing</p>
+            </div>
+            <a th:href="@{/rooms/add}" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: linear-gradient(135deg, var(--success), #059669); color: white; padding: 10px 20px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; box-shadow: 0 2px 12px rgba(16,185,129,0.35); transition: all 0.25s;">
+                ➕ Add New Room
+            </a>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Room No.</th>
+                        <th>Type</th>
+                        <th>Availability</th>
+                        <th>Status</th>
+                        <th>Price / Day</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="room : ${rooms}">
+                        <td>
+                            <span style="background: var(--accent-glow); color: var(--accent-light); padding: 3px 10px; border-radius: 20px; font-weight: 700; font-size: 0.85rem;" th:text="${room.roomNumber}"></span>
+                        </td>
+                        <td th:text="${room.type}"></td>
+                        <td>
+                            <span th:if="${room.availability == 'Available'}" style="background: var(--success-bg); color: var(--success); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;">● Available</span>
+                            <span th:unless="${room.availability == 'Available'}" style="background: var(--danger-bg); color: var(--danger); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;">● Occupied</span>
+                        </td>
+                        <td>
+                            <span th:if="${room.status == 'Cleaned'}" style="background: var(--info-bg); color: #93c5fd; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;" th:text="${room.status}"></span>
+                            <span th:unless="${room.status == 'Cleaned'}" style="background: var(--warning-bg); color: var(--gold-light); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;" th:text="${room.status}"></span>
+                        </td>
+                        <td style="font-weight: 600; color: var(--text-primary);" th:text="${'₹' + room.price}"></td>
+                        <td>
+                            <a th:href="@{/rooms/delete/{id}(id=${room.roomNumber})}"
+                               style="color: var(--danger); font-weight: 600; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; background: var(--danger-bg); border-radius: 6px; transition: all 0.2s;"
+                               onclick="return confirm('Delete this room?')">
+                                🗑 Delete
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

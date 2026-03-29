@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section}, 'Add Driver')}">
+<body>
+    <section>
+        <div style="margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h1 style="margin-bottom: 4px;">🚗 Add New Driver</h1>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Register a new driver for hotel transport services</p>
+        </div>
+
+        <div class="card" style="max-width: 640px;">
+            <form th:action="@{/drivers/add}" th:object="${driver}" method="post">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Driver Name</label>
+                        <input type="text" th:field="*{name}" placeholder="Full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" th:field="*{age}" placeholder="Age">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select th:field="*{gender}">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Availability</label>
+                        <select th:field="*{available}">
+                            <option value="Available">Available</option>
+                            <option value="Busy">Busy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Company / Provider</label>
+                        <input type="text" th:field="*{company}" placeholder="e.g. Uber, Ola">
+                    </div>
+                    <div class="form-group">
+                        <label>Car Brand / Model</label>
+                        <input type="text" th:field="*{brand}" placeholder="e.g. Toyota Innova">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Location</label>
+                    <input type="text" th:field="*{location}" placeholder="e.g. Airport, Hotel Lobby">
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 16px; margin-top: 8px;">
+                    <button type="submit" style="flex: 1; padding: 12px;">
+                        ➕ Add Driver
+                    </button>
+                    <a th:href="@{/drivers}" style="flex: 1; display: block; text-align: center; padding: 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; background: var(--bg-elevated);">
+                        ← Back to Drivers
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

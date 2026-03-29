@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section}, 'Add Room')}">
+<body>
+    <section>
+        <div style="margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h1 style="margin-bottom: 4px;">🛌 Add New Room</h1>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Register a new room to the hotel inventory</p>
+        </div>
+
+        <div class="card" style="max-width: 580px;">
+            <form th:action="@{/rooms/add}" th:object="${room}" method="post">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Room Number</label>
+                        <input type="text" th:field="*{roomNumber}" placeholder="e.g. 101" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price per Day (₹)</label>
+                        <input type="number" th:field="*{price}" step="0.01" placeholder="e.g. 2500" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Bed Type</label>
+                        <select th:field="*{type}">
+                            <option value="Single Bed">Single Bed</option>
+                            <option value="Double Bed">Double Bed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Availability</label>
+                        <select th:field="*{availability}">
+                            <option value="Available">Available</option>
+                            <option value="Occupied">Occupied</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Cleaning Status</label>
+                    <select th:field="*{status}">
+                        <option value="Cleaned">Cleaned</option>
+                        <option value="Dirty">Dirty</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 16px; margin-top: 8px;">
+                    <button type="submit" style="flex: 1; padding: 12px;">
+                        ➕ Add Room
+                    </button>
+                    <a th:href="@{/rooms}" style="flex: 1; display: block; text-align: center; padding: 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: all 0.25s; background: var(--bg-elevated);">
+                        ← Back to Rooms
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

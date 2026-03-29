@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section}, 'Driver Services')}">
+<body>
+    <section>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <div>
+                <h1 style="margin-bottom: 4px;">🚗 Driver Services</h1>
+                <p style="color: var(--text-muted); font-size: 0.875rem;">Manage taxi drivers, vehicle assignments and availability</p>
+            </div>
+            <a th:href="@{/drivers/add}" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: linear-gradient(135deg, var(--success), #059669); color: white; padding: 10px 20px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; box-shadow: 0 2px 12px rgba(16,185,129,0.35);">
+                ➕ Add Driver
+            </a>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Company</th>
+                        <th>Vehicle</th>
+                        <th>Availability</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="d : ${drivers}">
+                        <td style="font-weight: 600; color: var(--text-primary);" th:text="${d.name}"></td>
+                        <td th:text="${d.age}"></td>
+                        <td th:text="${d.gender}"></td>
+                        <td th:text="${d.company}"></td>
+                        <td style="color: var(--text-secondary);" th:text="${d.brand}"></td>
+                        <td>
+                            <span th:if="${d.available == 'Available'}" style="background: var(--success-bg); color: var(--success); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;">● Available</span>
+                            <span th:unless="${d.available == 'Available'}" style="background: var(--danger-bg); color: var(--danger); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;">● Busy</span>
+                        </td>
+                        <td style="color: var(--text-secondary);" th:text="${d.location}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

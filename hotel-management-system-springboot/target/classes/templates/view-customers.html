@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section}, 'Customer Management')}">
+<body>
+    <section>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <div>
+                <h1 style="margin-bottom: 4px;">👥 Customer Management</h1>
+                <p style="color: var(--text-muted); font-size: 0.875rem;">View and manage all hotel guests and their check-in status</p>
+            </div>
+            <a th:href="@{/customers/add}" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: linear-gradient(135deg, var(--success), #059669); color: white; padding: 10px 20px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; box-shadow: 0 2px 12px rgba(16,185,129,0.35);">
+                ➕ New Check-In
+            </a>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>Country</th>
+                        <th>Room No</th>
+                        <th>Status</th>
+                        <th>Deposit</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="customer : ${customers}">
+                        <td style="font-size: 0.8rem; color: var(--text-muted);" th:text="${customer.idType + ': ' + customer.idNumber}"></td>
+                        <td style="font-weight: 600; color: var(--text-primary);" th:text="${customer.name}"></td>
+                        <td th:text="${customer.gender}"></td>
+                        <td th:text="${customer.country}"></td>
+                        <td>
+                            <span th:text="${customer.room != null ? customer.room.roomNumber : 'N/A'}"
+                                  style="background: var(--accent-glow); color: var(--accent-light); padding: 3px 10px; border-radius: 20px; font-weight: 700; font-size: 0.82rem;"></span>
+                        </td>
+                        <td>
+                            <span th:if="${customer.checkInStatus == 'Checked-In'}"   style="background: var(--success-bg); color: var(--success); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;">● Checked-In</span>
+                            <span th:if="${customer.checkInStatus == 'Checked-Out'}"  style="background: var(--warning-bg); color: var(--gold-light); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;">● Checked-Out</span>
+                            <span th:unless="${customer.checkInStatus == 'Checked-In' or customer.checkInStatus == 'Checked-Out'}" style="background: var(--info-bg); color: #93c5fd; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;" th:text="${'● ' + customer.checkInStatus}"></span>
+                        </td>
+                        <td style="font-weight: 600; color: var(--text-primary);" th:text="${'₹' + customer.deposit}"></td>
+                        <td>
+                            <a th:href="@{/customers/checkout/{id}(id=${customer.id})}"
+                               style="color: var(--warning); font-weight: 600; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; background: var(--warning-bg); border-radius: 6px; transition: all 0.2s;">
+                                🚪 Checkout
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

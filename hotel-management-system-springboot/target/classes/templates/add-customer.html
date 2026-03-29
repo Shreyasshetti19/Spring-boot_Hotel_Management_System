@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section}, 'New Check-In')}">
+<body>
+    <section>
+        <div style="margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h1 style="margin-bottom: 4px;">➕ New Customer Check-In</h1>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Register a new guest and assign a room</p>
+        </div>
+
+        <div class="card" style="max-width: 640px;">
+            <form th:action="@{/customers/add}" th:object="${customer}" method="post">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>ID Type</label>
+                        <select th:field="*{idType}">
+                            <option value="Passport">Passport</option>
+                            <option value="Aadhar Card">Aadhar Card</option>
+                            <option value="Voter Id">Voter ID</option>
+                            <option value="Driving License">Driving License</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ID Number</label>
+                        <input type="text" th:field="*{idNumber}" placeholder="Enter ID number" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" th:field="*{name}" placeholder="Guest full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" th:field="*{country}" placeholder="e.g. India" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div style="display: flex; gap: 28px; align-items: center; padding: 12px 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 6px;">
+                        <label style="display: flex; align-items: center; gap: 8px; text-transform: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; color: var(--text-secondary);">
+                            <input type="radio" th:field="*{gender}" value="Male" style="width: auto; accent-color: var(--accent);">
+                            Male
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; text-transform: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; color: var(--text-secondary);">
+                            <input type="radio" th:field="*{gender}" value="Female" style="width: auto; accent-color: var(--accent);">
+                            Female
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Allocate Room</label>
+                        <select th:field="*{room.roomNumber}">
+                            <option th:each="room : ${availableRooms}"
+                                    th:value="${room.roomNumber}"
+                                    th:text="${room.roomNumber + ' — ' + room.type + ' (₹' + room.price + '/day)'}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Deposit (₹)</label>
+                        <input type="number" th:field="*{deposit}" step="0.01" placeholder="Initial deposit" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Check-In Status</label>
+                    <input type="text" th:field="*{checkInStatus}" value="Checked-In" required>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 16px; margin-top: 8px;">
+                    <button type="submit" style="flex: 1; padding: 12px; background: linear-gradient(135deg, var(--success), #059669); box-shadow: 0 2px 12px rgba(16,185,129,0.35);">
+                        ✅ Confirm Check-In
+                    </button>
+                    <a th:href="@{/customers}" style="flex: 1; display: block; text-align: center; padding: 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; background: var(--bg-elevated);">
+                        ← Back
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

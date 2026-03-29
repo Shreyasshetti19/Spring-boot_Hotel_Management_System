@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section}, 'Employee Management')}">
+<body>
+    <section>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <div>
+                <h1 style="margin-bottom: 4px;">👨‍💼 Employee Management</h1>
+                <p style="color: var(--text-muted); font-size: 0.875rem;">View and manage all hotel staff records</p>
+            </div>
+            <a th:href="@{/employees/add}" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: linear-gradient(135deg, var(--success), #059669); color: white; padding: 10px 20px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; box-shadow: 0 2px 12px rgba(16,185,129,0.35);">
+                ➕ Add Employee
+            </a>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Role</th>
+                        <th>Salary</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="emp : ${employees}">
+                        <td style="font-weight: 600; color: var(--text-primary);" th:text="${emp.name}"></td>
+                        <td th:text="${emp.age}"></td>
+                        <td th:text="${emp.gender}"></td>
+                        <td>
+                            <span style="background: var(--info-bg); color: #93c5fd; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;" th:text="${emp.job}"></span>
+                        </td>
+                        <td style="font-weight: 600; color: var(--success);" th:text="${'₹' + emp.salary}"></td>
+                        <td style="color: var(--text-secondary);" th:text="${emp.phone}"></td>
+                        <td style="color: var(--text-secondary);" th:text="${emp.email}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section}, 'Add Employee')}">
+<body>
+    <section>
+        <div style="margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h1 style="margin-bottom: 4px;">👨‍💼 Add New Employee</h1>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Register a new staff member to the hotel</p>
+        </div>
+
+        <div class="card" style="max-width: 640px;">
+            <form th:action="@{/employees/add}" th:object="${employee}" method="post">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" th:field="*{name}" placeholder="Employee name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" th:field="*{age}" placeholder="Age">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select th:field="*{gender}">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Job Role</label>
+                        <select th:field="*{job}">
+                            <option value="Front Desk Clerk">Front Desk Clerk</option>
+                            <option value="Porters">Porters</option>
+                            <option value="Housekeeping">Housekeeping</option>
+                            <option value="Kitchen Staff">Kitchen Staff</option>
+                            <option value="Room Service">Room Service</option>
+                            <option value="Manager">Manager</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>Salary (₹)</label>
+                        <input type="number" th:field="*{salary}" step="0.01" placeholder="Monthly salary">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" th:field="*{phone}" placeholder="Contact number">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" th:field="*{email}" placeholder="e.g. staff@hotel.com">
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 16px; margin-top: 8px;">
+                    <button type="submit" style="flex: 1; padding: 12px;">
+                        ➕ Add Employee
+                    </button>
+                    <a th:href="@{/employees}" style="flex: 1; display: block; text-align: center; padding: 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; background: var(--bg-elevated);">
+                        ← Back to Staff
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+</body>
+</html>
